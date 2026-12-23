@@ -195,13 +195,14 @@ function renderRecommendations() {
 function renderPool() {
   const current = getCurrentAction();
   const query = elements.search.value.trim().toLowerCase();
-  const visible = brawlers.filter((brawler) => brawler.name.toLowerCase().includes(query));
+  const available = current ? getAvailableBrawlers() : [];
+  const visible = available.filter((brawler) => brawler.name.toLowerCase().includes(query));
   elements.pool.replaceChildren(...visible.map((brawler) => {
     const card = document.createElement("button");
     card.type = "button";
     card.className = "brawler-card";
     card.dataset.brawlerId = brawler.id;
-    card.disabled = !current || !getAvailableBrawlers().some((available) => available.id === brawler.id);
+    card.disabled = !current;
     const name = document.createElement("strong");
     name.textContent = brawler.name;
     const detail = document.createElement("span");
@@ -209,6 +210,9 @@ function renderPool() {
     card.append(name, detail);
     return card;
   }));
+  elements.empty.textContent = current
+    ? "No available brawlers match your search."
+    : "Draft complete. Reset to start another draft.";
   elements.empty.hidden = visible.length > 0;
 }
 
