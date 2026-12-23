@@ -7,12 +7,15 @@ const elements = {
   map: document.querySelector("#map-select"),
   mapDescription: document.querySelector("#map-description"),
   reset: document.querySelector("#reset-button"),
+  undo: document.querySelector("#undo-button"),
   turn: document.querySelector("#turn-indicator"),
   banCount: document.querySelector("#ban-count"),
+  brawlerCount: document.querySelector("#brawler-count"),
   bans: document.querySelector("#ban-slots"),
   picks: document.querySelector("#pick-slots"),
   help: document.querySelector("#draft-help"),
   recommendations: document.querySelector("#recommendation-list"),
+  scoreKey: document.querySelector("#score-key"),
   pool: document.querySelector("#brawler-grid"),
   search: document.querySelector("#search-input"),
   empty: document.querySelector("#empty-state")
@@ -88,11 +91,14 @@ function getTeamPicks(team) {
   return draft.picks.filter((pick) => pick.team === team);
 }
 
-function scoreBrawler(brawler, team) {
+function scoreBrawler(brawler, team, actionType) {
   const map = getSelectedMap();
   const teamPicks = getTeamPicks(team);
   const enemyPicks = getTeamPicks(team === "A" ? "B" : "A");
   const mapMetaTier = map.meta[brawler.id] ?? 2;
+  if (actionType === "ban") {
+    return { score: mapMetaTier, reasons: `Map meta ${mapMetaTier} · strong map threat` };
+  }
   const teamRoles = new Set(teamPicks.map((pick) => pick.role));
   const roleSynergy = teamRoles.has(brawler.role) ? -0.5 : 2;
   const matchups = matchupMatrix[brawler.id] || {};
@@ -143,6 +149,14 @@ function renderDraft() {
     (index, item) => item?.team || DRAFT_ORDER[index]);
 
   const current = getCurrentAction();
+  elements.undo.disabled = draft.bans.length === 0 && draft.picks.length === 0;
+  elements.reset.disabled = elements.undo.disabled;
+  if (current?.type === "ban") {
+    elements.bans.children[draft.bans.length]?.classList.add("next-slot");
+  } else if (current?.type === "pick") {
+    elements.picks.children[draft.picks.length]?.classList.add("next-slot");
+  }
+
   if (!current) {
     elements.turn.textContent = "Draft complete";
     elements.help.textContent = "All six bans and six picks are locked in. Reset the draft to start again.";
@@ -158,26 +172,31 @@ function renderDraft() {
 function renderRecommendations() {
   const current = getCurrentAction();
   elements.recommendations.replaceChildren();
-  if (!current || current.type !== "pick") {
+  if (!current) {
     const message = document.createElement("p");
     message.className = "draft-help";
-    message.textContent = current ? "Recommendations appear after the six bans are complete." : "The draft is complete. Reset to explore a new matchup.";
+    message.textContent = "Draft complete. Reset to explore a new matchup.";
     elements.recommendations.append(message);
+    elements.scoreKey.textContent = "All bans and picks are locked in";
     return;
   }
 
   const ranked = getAvailableBrawlers()
-    .map((brawler) => ({ brawler, ...scoreBrawler(brawler, current.team) }))
+    .map((brawler) => ({ brawler, ...scoreBrawler(brawler, current.team, current.type) }))
     .sort((a, b) => b.score - a.score || a.brawler.name.localeCompare(b.brawler.name))
     .slice(0, RECOMMENDATION_COUNT);
+  elements.scoreKey.textContent = current.type === "ban"
+    ? `Top map threats · Team ${current.team} bans next`
+    : `Best fit for Team ${current.team} · map + role + counters`;
 
   ranked.forEach(({ brawler, score, reasons }) => {
     const card = document.createElement("article");
     card.className = "recommendation-card";
     const scoreLabel = document.createElement("span");
     scoreLabel.className = "score";
-    scoreLabel.textContent = score.toFixed(1);
+    scoreLabel.textContent = current.type === "ban" ? score.toFixed(0) : score.toFixed(1);
     const name = document.createElement("strong");
+    name.className = "name";
     name.textContent = brawler.name;
     const detail = document.createElement("span");
     detail.className = "reason";
@@ -186,7 +205,7 @@ function renderRecommendations() {
     choose.className = "button button-primary";
     choose.type = "button";
     choose.dataset.brawlerId = brawler.id;
-    choose.textContent = `Pick for Team ${current.team}`;
+    choose.textContent = `${current.type === "ban" ? "Ban" : "Pick"} · Team ${current.team}`;
     card.append(scoreLabel, name, detail, choose);
     elements.recommendations.append(card);
   });
@@ -197,6 +216,9 @@ function renderPool() {
   const query = elements.search.value.trim().toLowerCase();
   const available = current ? getAvailableBrawlers() : [];
   const visible = available.filter((brawler) => brawler.name.toLowerCase().includes(query));
+  elements.brawlerCount.textContent = query
+    ? `${visible.length} / ${available.length} ready`
+    : `${available.length} ready`;
   elements.pool.replaceChildren(...visible.map((brawler) => {
     const card = document.createElement("button");
     card.type = "button";
@@ -236,6 +258,15 @@ function selectBrawler(brawlerId) {
   render();
 }
 
+function undoLastAction() {
+  if (draft.picks.length) {
+    draft.picks.pop();
+  } else if (draft.bans.length) {
+    draft.bans.pop();
+  }
+  render();
+}
+
 elements.mode.addEventListener("change", () => {
   populateMaps();
   render();
@@ -243,8 +274,10 @@ elements.mode.addEventListener("change", () => {
 elements.map.addEventListener("change", render);
 elements.reset.addEventListener("click", () => {
   draft = { bans: [], picks: [] };
+  elements.search.value = "";
   render();
 });
+elements.undo.addEventListener("click", undoLastAction);
 elements.search.addEventListener("input", renderPool);
 elements.pool.addEventListener("click", (event) => {
   const button = event.target.closest("button[data-brawler-id]");
@@ -258,6 +291,7 @@ elements.recommendations.addEventListener("click", (event) => {
 loadData().catch((error) => {
   elements.turn.textContent = "Draft data unavailable";
   elements.help.textContent = `${error.message} Run this static app from a local web server or hosted site.`;
+  elements.recommendations.textContent = "Recommendations unavailable until draft data loads.";
 });
 
 if ("serviceWorker" in navigator) {

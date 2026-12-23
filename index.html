@@ -3,26 +3,26 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f04438">
-    <title>Ranked Draft Picker</title>
+    <meta name="theme-color" content="#10191a">
+    <title>Ranked Draft — Brawl Stars</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="./styles.css">
     <script src="./app.js" defer></script>
   </head>
   <body>
     <main class="app-shell">
-      <header class="hero">
-        <p class="eyebrow">BRAWL STARS · RANKED</p>
-        <h1>Make your<br><span>next pick.</span></h1>
-        <p class="hero-copy">A focused draft board for bans, team composition, and counter picks.</p>
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Ranked Draft home">
+          <span class="brand-mark" aria-hidden="true">B</span>
+          <span><strong>RANKED</strong><small>BRAWL STARS DRAFT</small></span>
+        </a>
+        <p class="topbar-note">Build the right comp. Win the draft.</p>
       </header>
 
       <section class="setup panel" aria-labelledby="setup-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">01 / MATCHUP</p>
-            <h2 id="setup-title">Choose your battlefield</h2>
-          </div>
-          <button class="button button-quiet" id="reset-button" type="button">Reset draft</button>
+        <div class="setup-title">
+          <p class="eyebrow">MATCHUP</p>
+          <h1 id="setup-title">Set the map</h1>
         </div>
         <div class="select-row">
           <label>
@@ -37,53 +37,63 @@
         <p class="map-description" id="map-description"></p>
       </section>
 
-      <section class="draft panel" aria-labelledby="draft-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">02 / DRAFT</p>
-            <h2 id="draft-title">Bans &amp; picks</h2>
-          </div>
-          <p class="turn-indicator" id="turn-indicator" aria-live="polite"></p>
-        </div>
-        <div class="draft-columns">
-          <div class="draft-group">
-            <h3>Bans <span id="ban-count">0 / 6</span></h3>
-            <ol class="draft-slots" id="ban-slots" aria-label="Banned brawlers"></ol>
-          </div>
-          <div class="draft-group">
-            <h3>Pick order <span>A · B · B · A · A · B</span></h3>
-            <ol class="draft-slots pick-slots" id="pick-slots" aria-label="Draft picks"></ol>
-          </div>
-        </div>
-        <p class="draft-help" id="draft-help"></p>
-      </section>
+      <div class="workspace">
+        <div class="main-column">
+          <section class="draft panel" aria-labelledby="draft-title">
+            <div class="section-heading draft-heading">
+              <div>
+                <p class="eyebrow">LIVE DRAFT</p>
+                <h2 id="draft-title">Bans &amp; picks</h2>
+              </div>
+              <div class="draft-actions">
+                <p class="turn-indicator" id="turn-indicator" aria-live="polite"></p>
+                <button class="button button-quiet" id="undo-button" type="button" disabled>Undo</button>
+                <button class="button button-quiet" id="reset-button" type="button" disabled>Reset</button>
+              </div>
+            </div>
+            <div class="draft-columns">
+              <div class="draft-group">
+                <h3>Bans <span id="ban-count">0 / 6</span></h3>
+                <ol class="draft-slots" id="ban-slots" aria-label="Banned brawlers"></ol>
+              </div>
+              <div class="draft-group">
+                <h3>Picks <span>A · B · B · A · A · B</span></h3>
+                <ol class="draft-slots pick-slots" id="pick-slots" aria-label="Draft picks"></ol>
+              </div>
+            </div>
+            <p class="draft-help" id="draft-help" aria-live="polite"></p>
+          </section>
 
-      <section class="recommendations panel" aria-labelledby="recommendations-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">03 / RECOMMENDATIONS</p>
-            <h2 id="recommendations-title">Best available</h2>
-          </div>
-          <p class="score-key">Map meta + role synergy + counters − weaknesses</p>
+          <section class="pool panel" aria-labelledby="pool-title">
+            <div class="section-heading pool-heading">
+              <div>
+                <p class="eyebrow">AVAILABLE ROSTER <span id="brawler-count"></span></p>
+                <h2 id="pool-title">Choose a brawler</h2>
+              </div>
+              <label class="search-label">
+                <span class="visually-hidden">Search brawlers</span>
+                <input id="search-input" type="search" placeholder="Search roster" autocomplete="off">
+              </label>
+            </div>
+            <div class="brawler-grid" id="brawler-grid"></div>
+            <p class="empty-state" id="empty-state" hidden>No available brawlers match your search.</p>
+          </section>
         </div>
-        <div class="recommendation-list" id="recommendation-list"></div>
-      </section>
 
-      <section class="pool panel" aria-labelledby="pool-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">04 / BRAWLER POOL</p>
-            <h2 id="pool-title">Choose a brawler</h2>
+        <aside class="recommendations panel" aria-labelledby="recommendations-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">PICK SMARTER</p>
+              <h2 id="recommendations-title">Best available</h2>
+            </div>
           </div>
-          <label class="search-label">
-            <span class="visually-hidden">Search brawlers</span>
-            <input id="search-input" type="search" placeholder="Search brawlers">
-          </label>
-        </div>
-        <div class="brawler-grid" id="brawler-grid"></div>
-        <p class="empty-state" id="empty-state" hidden>No available brawlers match your search.</p>
-      </section>
-      <footer>Recommendations are a local-data guide, not a guarantee. Adjust the map and draft to explore options.</footer>
+          <p class="score-key" id="score-key">Ranked for map strength</p>
+          <div class="recommendation-list" id="recommendation-list" aria-live="polite"></div>
+          <p class="recommendation-note">Recommendations use local map, role, and matchup data.</p>
+        </aside>
+      </div>
+
+      <footer>Use the suggestions as a guide—your comp and comfort picks still matter.</footer>
     </main>
   </body>
 </html>
