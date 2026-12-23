@@ -1,0 +1,30 @@
+{
+  "modes": [
+    { "id": "brawl-ball", "name": "Brawl Ball", "maps": ["center-stage", "super-beach", "pinball-dreams"] },
+    { "id": "gem-grab", "name": "Gem Grab", "maps": ["hard-rock-mine", "double-swoosh", "mineshaft"] },
+    { "id": "knockout", "name": "Knockout", "maps": ["goldarm-gulch", "out-in-the-open", "belle-rock"] },
+    { "id": "bounty", "name": "Bounty", "maps": ["canal-grande", "shooting-star", "dry-season"] },
+    { "id": "heist", "name": "Heist", "maps": ["safe-zone", "kaboom-canyon", "hot-potato"] },
+    { "id": "hot-zone", "name": "Hot Zone", "maps": ["ring-of-fire", "open-business", "dueling-beetles"] }
+  ],
+  "maps": [
+    { "id": "center-stage", "name": "Center Stage", "mode": "brawl-ball", "description": "Open lanes with a central wall and bush approaches.", "meta": { "stu": 4, "shelly": 4, "poco": 4, "max": 3, "brock": 3 } },
+    { "id": "super-beach", "name": "Super Beach", "mode": "brawl-ball", "description": "Bush-heavy lanes reward close-range control and fast pushes.", "meta": { "shelly": 5, "bull": 4, "el-primo": 4, "poco": 3, "emz": 3 } },
+    { "id": "pinball-dreams", "name": "Pinball Dreams", "mode": "brawl-ball", "description": "Tight walls create strong opportunities for throwers and brawlers with mobility.", "meta": { "rico": 5, "barley": 4, "mortis": 4, "stu": 3, "dynamike": 3 } },
+    { "id": "hard-rock-mine", "name": "Hard Rock Mine", "mode": "gem-grab", "description": "The middle gem mine is surrounded by walls and contested lanes.", "meta": { "gene": 5, "sandy": 4, "poco": 3, "barley": 4, "max": 3 } },
+    { "id": "double-swoosh", "name": "Double Swoosh", "mode": "gem-grab", "description": "Dense bushes make vision, area control, and close-range threats valuable.", "meta": { "shelly": 4, "bo": 4, "tara": 5, "sandy": 4, "gene": 3 } },
+    { "id": "mineshaft", "name": "Mineshaft", "mode": "gem-grab", "description": "A bushy center rewards lane control and brawlers that can contest safely.", "meta": { "bo": 4, "gene": 4, "bea": 3, "emz": 4, "piper": 3 } },
+    { "id": "goldarm-gulch", "name": "Goldarm Gulch", "mode": "knockout", "description": "Long sightlines and scattered cover favor precision and safe ranged picks.", "meta": { "piper": 5, "bea": 4, "brock": 4, "gene": 4, "colt": 3 } },
+    { "id": "out-in-the-open", "name": "Out in the Open", "mode": "knockout", "description": "A wide-open map where range and sustained lane pressure matter.", "meta": { "piper": 5, "brock": 5, "bea": 4, "gene": 4, "colt": 4, "mortis": 1 } },
+    { "id": "belle-rock", "name": "Belle Rock", "mode": "knockout", "description": "Open lanes broken up by cover reward accurate long-range damage.", "meta": { "piper": 4, "bea": 4, "brock": 4, "gene": 4, "sandy": 3 } },
+    { "id": "canal-grande", "name": "Canal Grande", "mode": "bounty", "description": "Long lanes and water crossings favor range, vision, and careful positioning.", "meta": { "piper": 5, "brock": 5, "bea": 4, "bo": 4, "gene": 4 } },
+    { "id": "shooting-star", "name": "Shooting Star", "mode": "bounty", "description": "A highly open map that rewards long range and consistent accuracy.", "meta": { "piper": 5, "brock": 5, "bea": 4, "colt": 4, "gene": 4 } },
+    { "id": "dry-season", "name": "Dry Season", "mode": "bounty", "description": "Open shooting lanes with sparse cover make ranged picks reliable.", "meta": { "brock": 5, "piper": 4, "bea": 4, "colt": 4, "bo": 3 } },
+    { "id": "safe-zone", "name": "Safe Zone", "mode": "heist", "description": "Open approaches and clear safe lanes reward sustained objective damage.", "meta": { "colt": 5, "bull": 4, "brock": 4, "rico": 3, "nita": 3 } },
+    { "id": "kaboom-canyon", "name": "Kaboom Canyon", "mode": "heist", "description": "A central choke point combines safe pressure with close-range defense.", "meta": { "colt": 4, "bull": 4, "brock": 4, "jessie": 4, "nita": 4 } },
+    { "id": "hot-potato", "name": "Hot Potato", "mode": "heist", "description": "Short routes to the safe reward fast pressure and dependable defense.", "meta": { "bull": 5, "colt": 4, "brock": 4, "jessie": 3, "rico": 3 } },
+    { "id": "ring-of-fire", "name": "Ring of Fire", "mode": "hot-zone", "description": "The large zone calls for area denial and brawlers who can hold space.", "meta": { "sandy": 5, "emz": 4, "barley": 4, "poco": 3, "gene": 3 } },
+    { "id": "open-business", "name": "Open Business", "mode": "hot-zone", "description": "A central objective and open lanes reward control with ranged support.", "meta": { "emz": 4, "sandy": 4, "gene": 4, "piper": 3, "jessie": 4 } },
+    { "id": "dueling-beetles", "name": "Dueling Beetles", "mode": "hot-zone", "description": "Tight objective areas and walls favor area denial and coordinated pushes.", "meta": { "barley": 5, "emz": 4, "sandy": 4, "jessie": 4, "poco": 3 } }
+  ]
+}
